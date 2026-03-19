@@ -1,0 +1,19 @@
+name: Thử nghiệm đọc file README # tên quy trình
+
+on:
+  push:
+    branches: ["main"] # chạy khi push lên nhánh main
+
+jobs:
+  thuc_hanh_doc_file:
+    runs-on: ubuntu-latest # dùng máy ảo Ubuntu
+
+    steps:
+      - name: Bước 1 - Xin chào
+        run: echo "Hello HUTECH" # in ra màn hình
+
+      - name: Bước 2 - Tải code
+        uses: actions/checkout@v6.0.2 # checkout code về máy ảo
+
+      - name: Bước 3 - Đọc file
+        run: cat README.md # đọc nội dung file README
